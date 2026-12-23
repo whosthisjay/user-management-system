@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Backend (Maven / IntelliJ)
+backend/target/
+backend/.idea/
+backend/*.iml
+*.log
+
+# Frontend (Angular / Node)
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+frontend/.vscode/

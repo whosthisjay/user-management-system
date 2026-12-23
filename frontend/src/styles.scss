@@ -1,0 +1,241 @@
+@use '@angular/material' as mat;
+
+html {
+  color-scheme: light;
+  @include mat.theme((
+    color: (
+      theme-type: light,
+      primary: mat.$green-palette,
+      tertiary: mat.$cyan-palette,
+    ),
+    typography: Inter,
+    density: 0,
+  ));
+}
+
+/* Grey, White & Pastel Green Material 3 overrides */
+html {
+  --mat-sys-background: #f5f6f5;
+  --mat-sys-surface: #ffffff;
+  --mat-sys-surface-bright: #ffffff;
+  --mat-sys-surface-container-lowest: #ffffff;
+  --mat-sys-surface-container-low: #f7f9f7;
+  --mat-sys-surface-container: #eff2ef;
+  --mat-sys-surface-container-high: #e6ebe7;
+  --mat-sys-surface-container-highest: #dce3de;
+  --mat-sys-primary: #4e8d6f;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #e3f2ea;
+  --mat-sys-on-primary-container: #1f4d37;
+  --mat-sys-secondary: #68736d;
+  --mat-sys-on-secondary: #ffffff;
+  --mat-sys-secondary-container: #eef1ef;
+  --mat-sys-on-secondary-container: #27312c;
+  --mat-sys-tertiary: #6ea88b;
+  --mat-sys-on-surface: #1f2723;
+  --mat-sys-on-surface-variant: #5e6863;
+  --mat-sys-outline: #cbd3ce;
+  --mat-sys-outline-variant: #e1e6e2;
+  --mat-sys-error: #c2414b;
+  --mat-sys-error-container: #fdf0f1;
+  --mat-sys-on-error-container: #8f242d;
+  --mat-sys-body-large-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mat-sys-body-medium-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mat-sys-label-large-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mat-sys-title-large-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #f6f8f6;
+  background-image:
+    linear-gradient(to right, rgba(78, 141, 111, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(78, 141, 111, 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(107, 117, 112, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(107, 117, 112, 0.05) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-attachment: fixed;
+  color: #1f2723;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: #3d755a;
+  text-decoration: none;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-shell {
+  animation: pageEnter 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #1f2723;
+}
+
+.page-subtitle {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: #6b7570;
+}
+
+.surface-card {
+  background: #ffffff;
+  border: 1px solid #e1e6e2;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(31, 39, 35, 0.04);
+}
+
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #eff2ef;
+  background: #ffffff;
+}
+
+.toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.mat-mdc-table {
+  width: 100%;
+  background: #ffffff !important;
+}
+
+.mat-mdc-header-row {
+  background: #f7f9f7 !important;
+  height: 44px !important;
+}
+
+.mat-mdc-header-cell {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7570 !important;
+  border-bottom: 1px solid #e1e6e2 !important;
+}
+
+.mat-mdc-row {
+  height: 58px !important;
+  transition: background-color 0.14s ease;
+}
+
+.mat-mdc-row:hover {
+  background-color: #f7faf8 !important;
+}
+
+.mat-mdc-cell {
+  border-bottom: 1px solid #eff2ef !important;
+  color: #2c3530 !important;
+  font-size: 13.5px !important;
+}
+
+.mat-mdc-paginator {
+  background: #ffffff !important;
+  border-top: 1px solid #e1e6e2;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+.pill-neutral {
+  background: #eff2ef;
+  color: #46504b;
+  border-color: #e1e6e2;
+}
+
+.pill-active {
+  background: #e3f2ea;
+  color: #256144;
+  border-color: #c8e6d5;
+}
+
+.pill-inactive {
+  background: #fdf0f1;
+  color: #a62b35;
+  border-color: #f9d6da;
+}
+
+.mono {
+  font-variant-numeric: tabular-nums;
+  color: #6b7570;
+}
+
+.empty-state {
+  padding: 52px 24px;
+  text-align: center;
+  color: #6b7570;
+}
+
+/* Blur-free clean dialog backdrop */
+.clean-dialog-backdrop {
+  background: rgba(31, 39, 35, 0.34);
+  backdrop-filter: none !important;
+}
+
+.mat-mdc-dialog-surface {
+  border-radius: 18px !important;
+  border: 1px solid #e1e6e2;
+  box-shadow: 0 24px 48px -12px rgba(31, 39, 35, 0.16) !important;
+  background: #ffffff !important;
+}
+
+.snackbar-error .mdc-snackbar__surface {
+  background-color: #9f2d36 !important;
+  color: #ffffff !important;
+}
+
+.snackbar-success .mdc-snackbar__surface {
+  background-color: #2f5e48 !important;
+  color: #ffffff !important;
+}
