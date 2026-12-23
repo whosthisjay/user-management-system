@@ -1,0 +1,42 @@
+.register-card {
+  max-width: 620px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #1f2723;
+}
+
+.subtitle {
+  margin: 4px 0 22px;
+  color: #6b7570;
+  font-size: 13.5px;
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.submit-btn {
+  height: 44px;
+  border-radius: 999px;
+  margin-top: 6px;
+}
+
+.footer-text {
+  margin: 20px 0 0;
+  text-align: center;
+  color: #6b7570;
+  font-size: 13px;
+
+  a {
+    color: #3d755a;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+}

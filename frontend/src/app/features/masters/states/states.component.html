@@ -1,0 +1,138 @@
+<div class="page-shell">
+  <div class="page-header">
+    <div>
+      <h1>States</h1>
+      <p class="page-subtitle">Redis-cached states &amp; union territories ({{ filteredStates().length }} records)</p>
+    </div>
+
+    <div class="header-actions">
+      <button mat-stroked-button class="pill-btn" (click)="clearCache()">
+        <mat-icon>cached</mat-icon>
+        Flush Cache
+      </button>
+      <button mat-flat-button class="pill-btn" (click)="openDialog()">
+        <mat-icon>add</mat-icon>
+        New State
+      </button>
+    </div>
+  </div>
+
+  <div class="surface-card">
+    @if (loading()) {
+      <mat-progress-bar mode="indeterminate" />
+    }
+
+    <div class="toolbar-row">
+      <div class="toolbar-group">
+        <mat-form-field class="country-select">
+          <mat-label>Country</mat-label>
+          <mat-select [ngModel]="selectedCountryId()" (ngModelChange)="onCountryChange($event)">
+            <mat-option [value]="null">All Countries</mat-option>
+            @for (c of countries(); track c.id) {
+              <mat-option [value]="c.id">{{ c.name }} ({{ c.code }})</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field class="search-field">
+          <mat-icon matPrefix>search</mat-icon>
+          <input
+            matInput
+            placeholder="Search state or code..."
+            [ngModel]="searchText()"
+            (ngModelChange)="onSearchChange($event)"
+          >
+          @if (searchText()) {
+            <button mat-icon-button matSuffix type="button" (click)="onSearchChange('')">
+              <mat-icon>close</mat-icon>
+            </button>
+          }
+        </mat-form-field>
+      </div>
+
+      <mat-button-toggle-group
+        [ngModel]="activeFilter()"
+        (ngModelChange)="onActiveFilterChange($event)"
+        aria-label="Status filter"
+      >
+        <mat-button-toggle value="all">All</mat-button-toggle>
+        <mat-button-toggle value="true">Active</mat-button-toggle>
+        <mat-button-toggle value="false">Inactive</mat-button-toggle>
+      </mat-button-toggle-group>
+    </div>
+
+    @if (!loading() && filteredStates().length === 0) {
+      <div class="empty-state">No states found for this selection.</div>
+    } @else {
+      <div class="table-scroll">
+        <table mat-table [dataSource]="pagedStates()">
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef>ID</th>
+            <td mat-cell *matCellDef="let state" class="mono">#{{ state.id }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>State</th>
+            <td mat-cell *matCellDef="let state">
+              <strong class="primary-name">{{ state.name }}</strong>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="code">
+            <th mat-header-cell *matHeaderCellDef>Code</th>
+            <td mat-cell *matCellDef="let state">
+              <span class="pill pill-neutral">{{ state.code }}</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="country">
+            <th mat-header-cell *matHeaderCellDef>Country</th>
+            <td mat-cell *matCellDef="let state">
+              {{ state.countryName }} <span class="mono">({{ state.countryCode }})</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="active">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let state">
+              <span class="pill" [class]="state.active ? 'pill-active' : 'pill-inactive'">
+                {{ state.active ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef class="actions-cell"></th>
+            <td mat-cell *matCellDef="let state" class="actions-cell">
+              <button mat-icon-button [matMenuTriggerFor]="rowMenu" aria-label="State actions">
+                <mat-icon>more_horiz</mat-icon>
+              </button>
+              <mat-menu #rowMenu="matMenu">
+                <button mat-menu-item (click)="openDialog(state)">
+                  <mat-icon>edit</mat-icon>
+                  <span>Edit</span>
+                </button>
+                <button mat-menu-item (click)="deleteState(state)">
+                  <mat-icon color="warn">delete</mat-icon>
+                  <span>Delete</span>
+                </button>
+              </mat-menu>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+
+      <mat-paginator
+        [length]="filteredStates().length"
+        [pageIndex]="safePage()"
+        [pageSize]="pageSize()"
+        [pageSizeOptions]="[10, 20, 50]"
+        showFirstLastButtons
+        (page)="onPage($event)"
+      />
+    }
+  </div>
+</div>

@@ -1,0 +1,31 @@
+.header-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pill-btn {
+  border-radius: 999px;
+  height: 40px;
+}
+
+.country-select {
+  width: 220px;
+}
+
+.search-field {
+  width: 240px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.primary-name {
+  font-weight: 500;
+  color: #1f2723;
+}
+
+.actions-cell {
+  text-align: right;
+}

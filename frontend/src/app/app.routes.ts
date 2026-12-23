@@ -11,31 +11,31 @@ export const routes: Routes = [
     path: 'login',
     canActivate: [guestGuard],
     loadComponent: () =>
-      import('./features/auth/login.component').then((m) => m.LoginComponent)
+      import('./features/auth/login/login.component').then((m) => m.LoginComponent)
   },
   {
     path: 'register',
     canActivate: [guestGuard],
     loadComponent: () =>
-      import('./features/auth/register.component').then((m) => m.RegisterComponent)
+      import('./features/auth/register/register.component').then((m) => m.RegisterComponent)
   },
   {
     path: 'users',
     canActivate: [authGuard],
     loadComponent: () =>
-      import('./features/users/users.component').then((m) => m.UsersComponent)
+      import('./features/users/users/users.component').then((m) => m.UsersComponent)
   },
   {
     path: 'countries',
     canActivate: [authGuard],
     loadComponent: () =>
-      import('./features/masters/countries.component').then((m) => m.CountriesComponent)
+      import('./features/masters/countries/countries.component').then((m) => m.CountriesComponent)
   },
   {
     path: 'states',
     canActivate: [authGuard],
     loadComponent: () =>
-      import('./features/masters/states.component').then((m) => m.StatesComponent)
+      import('./features/masters/states/states.component').then((m) => m.StatesComponent)
   },
   {
     path: '**',

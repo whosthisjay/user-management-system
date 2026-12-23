@@ -1,0 +1,158 @@
+<div class="page-shell">
+  <div class="page-header">
+    <div>
+      <h1>Users</h1>
+      <p class="page-subtitle">Manage registered profiles, pagination, and account updates</p>
+    </div>
+    <button mat-flat-button class="pill-cta" (click)="openDialog('create')">
+      <mat-icon>add</mat-icon>
+      New User
+    </button>
+  </div>
+
+  <div class="surface-card">
+    @if (loading()) {
+      <mat-progress-bar mode="indeterminate" />
+    }
+
+    <div class="toolbar-row">
+      <div class="toolbar-group">
+        <mat-form-field class="search-field">
+          <mat-icon matPrefix>search</mat-icon>
+          <input
+            matInput
+            placeholder="Search name or email..."
+            [ngModel]="search()"
+            (ngModelChange)="search.set($event)"
+            (keyup.enter)="applyFilters()"
+          >
+          @if (search()) {
+            <button mat-icon-button matSuffix type="button" (click)="clearSearch()">
+              <mat-icon>close</mat-icon>
+            </button>
+          }
+        </mat-form-field>
+
+        <button mat-stroked-button (click)="applyFilters()">Search</button>
+      </div>
+
+      <div class="toolbar-group">
+        <mat-form-field class="compact-select">
+          <mat-label>Sort by</mat-label>
+          <mat-select [ngModel]="sortBy()" (ngModelChange)="onSortChange($event)">
+            <mat-option value="id">ID</mat-option>
+            <mat-option value="name">Name</mat-option>
+            <mat-option value="age">Age</mat-option>
+            <mat-option value="email">Email</mat-option>
+            <mat-option value="createdAt">Created</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field class="compact-select-xs">
+          <mat-label>Order</mat-label>
+          <mat-select [ngModel]="sortDir()" (ngModelChange)="onSortDirChange($event)">
+            <mat-option value="asc">Asc</mat-option>
+            <mat-option value="desc">Desc</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+    @if (!loading() && pagedData().content.length === 0) {
+      <div class="empty-state">No users found matching your criteria.</div>
+    } @else {
+      <div class="table-scroll">
+        <table mat-table [dataSource]="pagedData().content">
+          <ng-container matColumnDef="user">
+            <th mat-header-cell *matHeaderCellDef>User</th>
+            <td mat-cell *matCellDef="let user">
+              <div class="user-cell">
+                <span class="avatar">{{ initials(user.name) }}</span>
+                <div>
+                  <div class="primary-name">{{ user.name }}</div>
+                  <div class="secondary-sub">{{ user.email }}</div>
+                </div>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="contact">
+            <th mat-header-cell *matHeaderCellDef>Contact</th>
+            <td mat-cell *matCellDef="let user">
+              <div class="mono">{{ user.mobileNumber }}</div>
+              <div class="secondary-sub truncate" [title]="user.address">{{ user.address }}</div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="profile">
+            <th mat-header-cell *matHeaderCellDef>Profile</th>
+            <td mat-cell *matCellDef="let user">
+              <span class="pill pill-neutral">{{ user.gender }}</span>
+              <span class="secondary-sub age-label">{{ user.age }} yrs</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="hobbies">
+            <th mat-header-cell *matHeaderCellDef>Hobbies</th>
+            <td mat-cell *matCellDef="let user">
+              <div class="chips-row">
+                @for (hobby of user.hobbies.slice(0, 3); track hobby) {
+                  <span class="pill pill-neutral">{{ hobby }}</span>
+                }
+                @if (user.hobbies.length > 3) {
+                  <span class="secondary-sub">+{{ user.hobbies.length - 3 }}</span>
+                }
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="createdAt">
+            <th mat-header-cell *matHeaderCellDef>Joined</th>
+            <td mat-cell *matCellDef="let user" class="secondary-sub">
+              {{ user.createdAt | date:'mediumDate' }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef class="actions-cell"></th>
+            <td mat-cell *matCellDef="let user" class="actions-cell">
+              <button mat-icon-button [matMenuTriggerFor]="rowMenu" aria-label="User actions">
+                <mat-icon>more_horiz</mat-icon>
+              </button>
+              <mat-menu #rowMenu="matMenu">
+                <button mat-menu-item (click)="openDialog('view', user)">
+                  <mat-icon>visibility</mat-icon>
+                  <span>View details</span>
+                </button>
+                <button mat-menu-item (click)="openDialog('edit', user)">
+                  <mat-icon>edit</mat-icon>
+                  <span>Full edit (PUT)</span>
+                </button>
+                <button mat-menu-item (click)="openDialog('patch', user)">
+                  <mat-icon>tune</mat-icon>
+                  <span>Quick update (PATCH)</span>
+                </button>
+                <button mat-menu-item (click)="deleteUser(user)">
+                  <mat-icon color="warn">delete</mat-icon>
+                  <span>Delete</span>
+                </button>
+              </mat-menu>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+
+      <mat-paginator
+        [length]="pagedData().totalElements"
+        [pageIndex]="pagedData().pageNumber"
+        [pageSize]="pageSize()"
+        [pageSizeOptions]="[5, 10, 20]"
+        showFirstLastButtons
+        (page)="onPage($event)"
+      />
+    }
+  </div>
+</div>

@@ -1,0 +1,38 @@
+.header-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pill-btn {
+  border-radius: 999px;
+  height: 40px;
+}
+
+.search-field {
+  width: 300px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.primary-name {
+  font-weight: 500;
+  color: #1f2723;
+}
+
+.view-link {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #3d755a;
+  text-decoration: underline;
+
+  &:hover {
+    color: #1f4d37;
+  }
+}
+
+.actions-cell {
+  text-align: right;
+}

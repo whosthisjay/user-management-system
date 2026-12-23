@@ -1,0 +1,126 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #ffffff;
+  border-bottom: 1px solid #e1e6e2;
+}
+
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  height: 60px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.left-group {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  font-size: 15.5px;
+  letter-spacing: -0.02em;
+  color: #1f2723;
+}
+
+.brand-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #4e8d6f;
+}
+
+.nav-pills {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  a {
+    color: #6b7570;
+    font-weight: 500;
+    border-radius: 999px;
+    height: 34px;
+    padding: 0 14px;
+
+    &.active {
+      background: #e3f2ea;
+      color: #1f4d37;
+      font-weight: 600;
+    }
+  }
+}
+
+.account-trigger {
+  border-radius: 999px;
+  padding: 4px 10px 4px 6px;
+  height: 38px;
+  border: 1px solid #e1e6e2;
+  background: #f7f9f7;
+}
+
+.avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #4e8d6f;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+.account-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #1f2723;
+}
+
+.menu-header {
+  padding: 10px 16px;
+}
+
+.menu-name {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: #1f2723;
+}
+
+.menu-email {
+  font-size: 12px;
+  color: #6b7570;
+}
+
+.page-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+@media (max-width: 640px) {
+  .topbar-inner {
+    padding: 8px 16px;
+    height: auto;
+  }
+
+  .account-name {
+    display: none;
+  }
+
+  .page-container {
+    padding: 20px 16px 48px;
+  }
+}

@@ -1,0 +1,101 @@
+<div class="auth-page page-shell">
+  <mat-card class="auth-card register-card" appearance="outlined">
+    <div class="brand-row">
+      <span class="brand-dot"></span>
+      <span>UserHub</span>
+    </div>
+
+    <h1>Create account</h1>
+    <p class="subtitle">Register your profile to access the console</p>
+
+    @if (errorMessage()) {
+      <div class="error-banner">{{ errorMessage() }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="register-form">
+      <div class="form-grid">
+        <mat-form-field>
+          <mat-label>Full Name</mat-label>
+          <input matInput formControlName="name" placeholder="Aarav Sharma">
+          @if (form.controls.name.touched && form.controls.name.invalid) {
+            <mat-error>2–100 characters required</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Age</mat-label>
+          <input matInput type="number" formControlName="age" min="1" max="120">
+          @if (form.controls.age.touched && form.controls.age.invalid) {
+            <mat-error>Age must be 1–120</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Mobile Number</mat-label>
+          <input matInput formControlName="mobileNumber" placeholder="9876543210">
+          @if (form.controls.mobileNumber.touched && form.controls.mobileNumber.invalid) {
+            <mat-error>10-digit number starting with 6–9</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Gender</mat-label>
+          <mat-select formControlName="gender">
+            <mat-option value="MALE">MALE</mat-option>
+            <mat-option value="FEMALE">FEMALE</mat-option>
+            <mat-option value="OTHER">OTHER</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" placeholder="aarav@example.com">
+          @if (form.controls.email.touched && form.controls.email.invalid) {
+            <mat-error>Valid email required</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Password</mat-label>
+          <input matInput [type]="hidePassword() ? 'password' : 'text'" formControlName="password">
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="hidePassword.set(!hidePassword())"
+            [attr.aria-label]="'Toggle password visibility'"
+          >
+            <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (form.controls.password.touched && form.controls.password.invalid) {
+            <mat-error>Min 8 chars, upper, lower, digit &amp; symbol</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <mat-form-field>
+        <mat-label>Address</mat-label>
+        <input matInput formControlName="address" placeholder="221B Baker Street, Bengaluru">
+        @if (form.controls.address.touched && form.controls.address.invalid) {
+          <mat-error>Address is required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Hobbies (comma-separated)</mat-label>
+        <input matInput formControlName="hobbiesText" placeholder="Reading, Cycling, Photography">
+        @if (form.controls.hobbiesText.touched && parseHobbies().length === 0) {
+          <mat-error>At least one hobby is required</mat-error>
+        }
+      </mat-form-field>
+
+      <button mat-flat-button type="submit" class="submit-btn" [disabled]="loading()">
+        {{ loading() ? 'Creating account...' : 'Create account' }}
+      </button>
+    </form>
+
+    <p class="footer-text">
+      Already registered? <a routerLink="/login">Sign in</a>
+    </p>
+  </mat-card>
+</div>

@@ -1,0 +1,90 @@
+<h2 mat-dialog-title>
+  @switch (data.mode) {
+    @case ('create') { Create User }
+    @case ('edit') { Edit User (PUT) }
+    @case ('patch') { Quick Update User (PATCH) }
+    @case ('view') { User Profile }
+  }
+</h2>
+
+<mat-dialog-content>
+  @if (data.mode === 'view' && data.user; as user) {
+    <div class="detail-grid">
+      <div><span class="detail-label">ID</span><div>#{{ user.id }}</div></div>
+      <div><span class="detail-label">Full Name</span><div>{{ user.name }}</div></div>
+      <div><span class="detail-label">Email</span><div>{{ user.email }}</div></div>
+      <div><span class="detail-label">Mobile</span><div>{{ user.mobileNumber }}</div></div>
+      <div><span class="detail-label">Age</span><div>{{ user.age }}</div></div>
+      <div><span class="detail-label">Gender</span><div>{{ user.gender }}</div></div>
+      <div class="full-span"><span class="detail-label">Address</span><div>{{ user.address }}</div></div>
+      <div class="full-span"><span class="detail-label">Hobbies</span><div>{{ user.hobbies.join(', ') }}</div></div>
+      <div><span class="detail-label">Created</span><div>{{ user.createdAt | date:'medium' }}</div></div>
+      <div><span class="detail-label">Updated</span><div>{{ user.updatedAt | date:'medium' }}</div></div>
+    </div>
+  } @else {
+    @if (errorMessage()) {
+      <div class="error-banner">{{ errorMessage() }}</div>
+    }
+
+    <form [formGroup]="form" id="userDialogForm" (ngSubmit)="save()" class="dialog-form">
+      <div class="form-grid">
+        <mat-form-field>
+          <mat-label>Full Name</mat-label>
+          <input matInput formControlName="name">
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Age</mat-label>
+          <input matInput type="number" formControlName="age" min="1" max="120">
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Mobile Number</mat-label>
+          <input matInput formControlName="mobileNumber">
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Gender</mat-label>
+          <mat-select formControlName="gender">
+            <mat-option value="MALE">MALE</mat-option>
+            <mat-option value="FEMALE">FEMALE</mat-option>
+            <mat-option value="OTHER">OTHER</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email">
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>
+            {{ data.mode === 'patch' ? 'Password (optional)' : 'Password' }}
+          </mat-label>
+          <input matInput type="password" formControlName="password">
+        </mat-form-field>
+      </div>
+
+      <mat-form-field>
+        <mat-label>Address</mat-label>
+        <input matInput formControlName="address">
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Hobbies (comma-separated)</mat-label>
+        <input matInput formControlName="hobbiesText">
+      </mat-form-field>
+    </form>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  @if (data.mode === 'view') {
+    <button mat-flat-button (click)="dialogRef.close(false)">Close</button>
+  } @else {
+    <button mat-stroked-button type="button" (click)="dialogRef.close(false)">Cancel</button>
+    <button mat-flat-button type="submit" form="userDialogForm" [disabled]="saving()">
+      {{ saving() ? 'Saving...' : 'Save Changes' }}
+    </button>
+  }
+</mat-dialog-actions>

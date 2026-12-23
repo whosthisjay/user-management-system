@@ -6,10 +6,10 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import { Country } from '../../core/models/api.models';
-import { CountryService } from '../../core/services/country.service';
-import { ToastService } from '../../core/services/toast.service';
-import { extractErrorMessage } from '../../core/utils/error.util';
+import { Country } from '../../../core/models/api.models';
+import { CountryService } from '../../../core/services/country.service';
+import { ToastService } from '../../../core/services/toast.service';
+import { extractErrorMessage } from '../../../core/utils/error.util';
 
 export interface CountryDialogData {
   country?: Country;
@@ -27,65 +27,8 @@ export interface CountryDialogData {
     MatSlideToggleModule,
     MatButtonModule
   ],
-  template: `
-    <h2 mat-dialog-title>{{ data.country ? 'Edit Country' : 'Create Country' }}</h2>
-
-    <mat-dialog-content>
-      @if (errorMessage()) {
-        <div class="error-banner">{{ errorMessage() }}</div>
-      }
-
-      <form [formGroup]="form" id="countryDialogForm" (ngSubmit)="save()" class="dialog-form">
-        <mat-form-field>
-          <mat-label>Country Name</mat-label>
-          <input matInput formControlName="name" placeholder="India">
-        </mat-form-field>
-
-        <div class="form-grid">
-          <mat-form-field>
-            <mat-label>ISO Code (2–3 letters)</mat-label>
-            <input matInput formControlName="code" placeholder="IN">
-          </mat-form-field>
-
-          <mat-form-field>
-            <mat-label>Phone Code</mat-label>
-            <input matInput formControlName="phoneCode" placeholder="+91">
-          </mat-form-field>
-        </div>
-
-        <mat-slide-toggle formControlName="active">Active</mat-slide-toggle>
-      </form>
-    </mat-dialog-content>
-
-    <mat-dialog-actions align="end">
-      <button mat-stroked-button type="button" (click)="dialogRef.close(false)">Cancel</button>
-      <button mat-flat-button type="submit" form="countryDialogForm" [disabled]="saving()">
-        {{ saving() ? 'Saving...' : (data.country ? 'Save Changes' : 'Create Country') }}
-      </button>
-    </mat-dialog-actions>
-  `,
-  styles: [`
-    .dialog-form {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      padding-top: 6px;
-    }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-    }
-    .error-banner {
-      background: #fef2f2;
-      color: #b91c1c;
-      border: 1px solid #fee2e2;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin: 6px 0 10px;
-      font-size: 13px;
-    }
-  `]
+  templateUrl: './country-dialog.component.html',
+  styleUrl: './country-dialog.component.scss'
 })
 export class CountryDialogComponent {
   readonly dialogRef = inject(MatDialogRef<CountryDialogComponent>);
